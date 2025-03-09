@@ -113,135 +113,129 @@ Plugins:
 ```
 
 ### Part 8: Configure the Compute Engine service account (once per group)
-_This section is needed to grant the necessary permissions to your VM so that it can access BigQuery and Dataproc_
+_This section is needed to grant the necessary permissions to your VM so that dbt can access BigQuery and Dataproc_
 1. From the GCP console, navigate to the IAM page
-1. Locate your Compute Engine default service account and click on the pencil to the right of it
-1. Replace the role Editor with Owner and click Save
-1. Open the Service Accounts page
-1. Locate your compute engine default service account and click the three vertical dots next to it
-1. Choose the Manage keys option
-1. Click the Add Key button and select Create new key
-1. Choose JSON for the key type and click Create
-1. Save the keyfile to your local machine as `cs329e-sp2025-dbt.json`
-1. Open the Compute Engine page
-1. Next to your VM, you should see an SSH option
-1. Click the down arrow next to the SSH option and choose Open in browser window
-1. Click Authorize when prompted
-1. Click the Upload File option at the top of the SSH window
-1. Browse to `cs329e-sp2025-dbt.json` and choose the upload file option
-1. Once the file has been copied, you can close the SSH browser window
+1. Edit the Compute Engine default service account 
+1. Grant it the Owner role (instead of Editor) and save the changes
+1. Navigate to the Service Accounts page
+1. Locate your Compute Engine default service account and under Actions, select the Manage keys option
+1. Create a new key in JSON format
+1. Save the private key to your local machine as `cs329e-sp2025.json` and share the file with your partner
 
 ### Part 9: Configure dbt (once per person)
-1. In VS Code, make a new folder in your home directory called `.dbt`
-1. Copy the keyfile (`cs329e-sp2025-dbt.json`) that you (or your partner) uploaded earlier to your `.dbt` folder. <br>
-Use the cp command to do that. For example, `cp ~/cs329e-sp2025-dbt.json ~/.dbt`
-1. `dbt init jaffle_shop`
+1. In VS Code, create a .dbt folder in your home directory
+1. Create a file `cs329e-sp2025.json` in your .dbt folder 
+1. Copy and paste the contents of the private key from Part 8 into this file
+1. Save the file
+1. Open the terminal and run: `dbt init jaffle_shop` from your python virtual environment
 1. Enter `1` for bigquery
 1. Enter `2` for service_account
-1. Enter the path to your keyfile when prompted. For example, `/home/kiara/.dbt/cs329e-sp2025-dbt.json`
+1. Enter the path to your keyfile when prompted. For example, `/home/scohen/.dbt/cs329e-sp2025-dbt.json`
 1. Enter your project id. If you don't know it, open the GCP Console and copy the project id that shows up on the Welcome page
 1. Enter `jaffle_shop` for the dataset  
 1. Enter `1` for number of threads
 1. Accept the default value for the `job_execution_timeout_seconds`
 1. Enter `1` for US
 
-The output from the previous command should look similar to:
+The last line from the previous command should look similar to:
 ```
-21:35:13  Profile jaffle_shop written to ~/.dbt/profiles.yml using target's profile_template.yml and your supplied values. Run 'dbt debug' to validate the connection.
+21:35:13  Profile jaffle_shop written to /home/scohen/.dbt/profiles.yml using target's profile_template.yml and your supplied values. Run 'dbt debug' to validate the connection.
 ```
 
-### Part 10: Test your dbt configuration
+### Part 10: Test your dbt configuration (once per person)
 1. `cd jaffle_shop`
 1. `dbt debug`
 
-The output should look like this:
+The output from dbt debug should look like this:
 ```
-(dbt-env) root@dbt:~/jaffle_shop# dbt debug
-21:37:47  Running with dbt=1.8.7
-21:37:47  dbt version: 1.8.7
-21:37:47  python version: 3.11.2
-21:37:47  python path: /root/dbt-env/bin/python3
-21:37:47  os info: Linux-6.1.0-26-cloud-amd64-x86_64-with-glibc2.36
-21:37:48  Using profiles dir at /root/.dbt
-21:37:48  Using profiles.yml file at /root/.dbt/profiles.yml
-21:37:48  Using dbt_project.yml file at /root/jaffle_shop/dbt_project.yml
-21:37:48  adapter type: bigquery
-21:37:48  adapter version: 1.8.2
-21:37:48  Configuration:
-21:37:48    profiles.yml file [OK found and valid]
-21:37:48    dbt_project.yml file [OK found and valid]
-21:37:48  Required dependencies:
-21:37:48   - git [OK found]
+(dbt-env) scohen@dbt01:~/jaffle_shop$ dbt debug
+23:24:15  Running with dbt=1.9.3
+23:24:15  dbt version: 1.9.3
+23:24:15  python version: 3.11.2
+23:24:15  python path: /home/scohen/dbt-env/bin/python3
+23:24:15  os info: Linux-6.1.0-31-cloud-amd64-x86_64-with-glibc2.36
+23:24:16  Using profiles dir at /home/scohen/.dbt
+23:24:16  Using profiles.yml file at /home/scohen/.dbt/profiles.yml
+23:24:16  Using dbt_project.yml file at /home/scohen/jaffle_shop/dbt_project.yml
+23:24:16  adapter type: bigquery
+23:24:16  adapter version: 1.9.1
+23:24:16  Configuration:
+23:24:16    profiles.yml file [OK found and valid]
+23:24:16    dbt_project.yml file [OK found and valid]
+23:24:16  Required dependencies:
+23:24:16   - git [OK found]
 
-21:37:48  Connection:
-21:37:48    method: service-account
-21:37:48    database: cs378-fa2024
-21:37:48    execution_project: cs378-fa2024
-21:37:48    schema: jaffle_shop
-21:37:48    location: US
-21:37:48    priority: interactive
-21:37:48    maximum_bytes_billed: None
-21:37:48    impersonate_service_account: None
-21:37:48    job_retry_deadline_seconds: None
-21:37:48    job_retries: 1
-21:37:48    job_creation_timeout_seconds: None
-21:37:48    job_execution_timeout_seconds: 1800
-21:37:48    timeout_seconds: 300
-21:37:48    client_id: None
-21:37:48    token_uri: None
-21:37:48    dataproc_region: None
-21:37:48    dataproc_cluster_name: None
-21:37:48    gcs_bucket: None
-21:37:48    dataproc_batch: None
-21:37:48  Registered adapter: bigquery=1.8.2
-21:37:49    Connection test: [OK connection ok]
+23:24:16  Connection:
+23:24:16    method: service-account
+23:24:16    database: cs329e-sp2025
+23:24:16    execution_project: cs329e-sp2025
+23:24:16    schema: jaffle_shop
+23:24:16    location: US
+23:24:16    priority: interactive
+23:24:16    maximum_bytes_billed: None
+23:24:16    impersonate_service_account: None
+23:24:16    job_retry_deadline_seconds: None
+23:24:16    job_retries: 1
+23:24:16    job_creation_timeout_seconds: None
+23:24:16    job_execution_timeout_seconds: 300
+23:24:16    timeout_seconds: 300
+23:24:16    client_id: None
+23:24:16    token_uri: None
+23:24:16    dataproc_region: None
+23:24:16    dataproc_cluster_name: None
+23:24:16    gcs_bucket: None
+23:24:16    dataproc_batch: None
+23:24:16  Registered adapter: bigquery=1.9.1
+23:24:18    Connection test: [OK connection ok]
 
-21:37:49  All checks passed!
-(dbt-env) root@dbt:~/jaffle_shop#
+23:24:18  All checks passed!
 ```
 
-### Part 11: Create a BigQuery dataset
-1. Create a dataset in BQ named `jaffle_shop` in the `us-central1` region
-1. Open the file `~/.dbt/profiles.yml` and change the value of the location field from `US` to `us-central1`
+### Part 11: Update the region (once per person)
+1. Open `profiles.yml` from your .dbt folder
+1. Update the location field from `US` to `us-central1`
+1. Save the file
 
-### Part 12: Run dbt
+### Part 12: Run the dbt jaffle_shop project (once per person)
+_It's also worth taking a look at the SQL scripts in this project. You'll find them in the models/example folder 
 1. `cd jaffle_shop`
 1. `dbt run`
 
-The output should look similar to this:
+The previous command runs all the scripts in the models folder. The output should look like this:
 ```
-(dbt-env) root@dbt:~/jaffle_shop# dbt run
-00:14:26  Running with dbt=1.8.7
-00:14:27  Registered adapter: bigquery=1.8.2
-00:14:27  Found 2 models, 4 data tests, 479 macros
-00:14:27  
-00:14:28  Concurrency: 1 threads (target='dev')
-00:14:28  
-00:14:28  1 of 2 START sql table model jaffle_shop.my_first_dbt_model .................... [RUN]
-00:14:30  1 of 2 OK created sql table model jaffle_shop.my_first_dbt_model ............... [CREATE TABLE (2.0 rows, 0 processed) in 2.27s]
-00:14:30  2 of 2 START sql view model jaffle_shop.my_second_dbt_model .................... [RUN]
-00:14:31  2 of 2 OK created sql view model jaffle_shop.my_second_dbt_model ............... [CREATE VIEW (0 processed) in 0.73s]
-00:14:31  
-00:14:31  Finished running 1 table model, 1 view model in 0 hours 0 minutes and 3.38 seconds (3.38s).
-00:14:31  
-00:14:31  Completed successfully
-00:14:31  
-00:14:31  Done. PASS=2 WARN=0 ERROR=0 SKIP=0 TOTAL=2
-(dbt-env) root@dbt:~/jaffle_shop#
+(dbt-env) scohen@dbt01:~/jaffle_shop$ dbt run
+23:30:56  Running with dbt=1.9.3
+23:30:57  Registered adapter: bigquery=1.9.1
+23:30:57  Unable to do partial parsing because saved manifest not found. Starting full parse.
+23:30:59  Found 2 models, 4 data tests, 491 macros
+23:30:59  
+23:30:59  Concurrency: 3 threads (target='dev')
+23:30:59  
+23:31:01  1 of 2 START sql table model jaffle_shop.my_first_dbt_model .................... [RUN]
+23:31:04  1 of 2 OK created sql table model jaffle_shop.my_first_dbt_model ............... [CREATE TABLE (2.0 rows, 0 processed) in 2.82s]
+23:31:04  2 of 2 START sql view model jaffle_shop.my_second_dbt_model .................... [RUN]
+23:31:05  2 of 2 OK created sql view model jaffle_shop.my_second_dbt_model ............... [CREATE VIEW (0 processed) in 0.94s]
+23:31:05  
+23:31:05  Finished running 1 table model, 1 view model in 0 hours 0 minutes and 5.72 seconds (5.72s).
+23:31:05  
+23:31:05  Completed successfully
+23:31:05  
+23:31:05  Done. PASS=2 WARN=0 ERROR=0 SKIP=0 TOTAL=2
+(dbt-env) scohen@dbt01:~/jaffle_shop$
 ```
-Take a look at the dbt models in `jaffle_shop/models/example` and look at the output in BQ. 
+Now if you open up BQ, you should see the output from your run. <br>
 
-### Part 13: Configure dbt for python (once per group)
-So far, we have created SQL models with dbt. But we can also use dbt to create [python models](https://docs.getdbt.com/docs/build/python-models). On Google Cloud, the python runtime that dbt supports is pyspark which runs on Dataproc Serverless. Note that Dataproc requires a GCS bucket for storing its logs.   
+If you got this far, it means that your dbt environment is set up for running SQL code, what dbt calls models. But we also have some Python code that we'd like to run through dbt. The next section configures dbt for running Python models. It uses a another GCP service called Dataproc in order to execute the Python code. 
 
+### Part 13: Create bucket and enable Dataproc API (once per group)
 1. From the GCP console, navigate to the Cloud Storage page
-1. Create a new bucket in us-central1 for storing the logs from the Dataproc service
+1. Create a new bucket in us-central1 for storing the logs that will be generated by the Dataproc service
 1. Navigate to the Dataproc page and enable the API when prompted
 
 ### Part 14: Configure dbt for python
-1. From VS Code, open `~/jaffle_shop/dbt_project.yml` and replace the last line in the file from `+materialized: view` to `+materialized: table` 
+1. From VS Code, open `jaffle_shop/dbt_project.yml` and replace the last line in the file from `+materialized: view` to `+materialized: table` 
 1. Save the file
-1. Open `~/.dbt/profiles.yml` and make it look similar to:
+1. Open `~/.dbt/profiles.yml` and add the lines X, Y, Z:
 ```
 jaffle_shop:
   outputs:
@@ -254,7 +248,7 @@ jaffle_shop:
       location: us-central1
       priority: interactive
       project: <YOUR_PROJECT_ID>
-      threads: 1
+      threads: 3
       type: bigquery
       submission_method: serverless
       dataproc_batch:
