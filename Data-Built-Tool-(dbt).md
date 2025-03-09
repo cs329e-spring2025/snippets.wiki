@@ -460,7 +460,7 @@ _To make our GCP credits last as long as possible, stop your VM when your group 
 1. Select your instance and click Stop to shut down your VM
 1. When you want to restart, go back to this page and click Start. It should take a few seconds to start back up. 
 
-### Part 16: Resuming your Work (once per group)
+### Part 24: Resuming your Work (once per group)
 1. Go to the Compute Engine page on the GCP console
 1. Select your instance and click Start to start up your VM
 1. Open VS Code and reconnect to your VM
