@@ -1,4 +1,4 @@
-Follow this guide to get your GCP project ready for dbt development.
+Follow this guide to get your GCP project ready for dbt.
 
 _Note that certain sections are to be done only once per group, which others require each partner to go through the steps._
 
@@ -250,7 +250,7 @@ jaffle_shop:
   outputs:
     dev:
       method: service-account
-      keyfile: /home/scohen/.dbt/cs329e-sp2025.json 
+      keyfile: /home/<YOUR_USERNAME>/.dbt/cs329e-sp2025.json 
       dataset: jaffle_shop
       job_execution_timeout_seconds: 300
       job_retries: 1
@@ -267,7 +267,7 @@ jaffle_shop:
       gcs_bucket: <YOUR_GCS_BUCKET>
   target: dev
 ```
-Note that the section starting from `submission_method:` to `gcs_bucket:` is new. Make sure you preserve the line indentation and replace `<YOUR_PROJECT_ID>` and `<YOUR_GCS_BUCKET>` with your own values. 
+Note that the section starting from `submission_method` to `gcs_bucket` is new. Make sure you preserve the line indentation and replace `<YOUR_PROJECT_ID>` and `<YOUR_GCS_BUCKET>` with your own values. 
 
 ### Part 16: Test your dbt Python configuration
 1. `cd jaffle_shop`
@@ -275,56 +275,55 @@ Note that the section starting from `submission_method:` to `gcs_bucket:` is new
 
 The output should look similar to:
 ``` 
-(dbt-env) root@dbt:~/jaffle_shop# dbt debug
-01:23:12  Running with dbt=1.8.7
-01:23:12  dbt version: 1.8.7
-01:23:12  python version: 3.11.2
-01:23:12  python path: /root/dbt-env/bin/python3
-01:23:12  os info: Linux-6.1.0-26-cloud-amd64-x86_64-with-glibc2.36
-01:23:13  Using profiles dir at /root/.dbt
-01:23:13  Using profiles.yml file at /root/.dbt/profiles.yml
-01:23:13  Using dbt_project.yml file at /root/jaffle_shop/dbt_project.yml
-01:23:13  adapter type: bigquery
-01:23:13  adapter version: 1.8.2
-01:23:13  Configuration:
-01:23:13    profiles.yml file [OK found and valid]
-01:23:13    dbt_project.yml file [OK found and valid]
-01:23:13  Required dependencies:
-01:23:13   - git [OK found]
+(dbt-env) scohen@dbt01:~/jaffle_shop$ dbt debug
+21:53:28  Running with dbt=1.9.3
+21:53:28  dbt version: 1.9.3
+21:53:28  python version: 3.11.2
+21:53:28  python path: /home/scohen/dbt-env/bin/python3
+21:53:28  os info: Linux-6.1.0-31-cloud-amd64-x86_64-with-glibc2.36
+21:53:31  Using profiles dir at /home/scohen/.dbt
+21:53:31  Using profiles.yml file at /home/scohen/.dbt/profiles.yml
+21:53:31  Using dbt_project.yml file at /home/scohen/jaffle_shop/dbt_project.yml
+21:53:31  adapter type: bigquery
+21:53:31  adapter version: 1.9.1
+21:53:31  Configuration:
+21:53:31    profiles.yml file [OK found and valid]
+21:53:31    dbt_project.yml file [OK found and valid]
+21:53:31  Required dependencies:
+21:53:31   - git [OK found]
 
-01:23:13  Connection:
-01:23:13    method: service-account
-01:23:13    database: cs378-fa2024
-01:23:13    execution_project: cs378-fa2024
-01:23:13    schema: jaffle_shop
-01:23:13    location: us-central1
-01:23:13    priority: interactive
-01:23:13    maximum_bytes_billed: None
-01:23:13    impersonate_service_account: None
-01:23:13    job_retry_deadline_seconds: None
-01:23:13    job_retries: 1
-01:23:13    job_creation_timeout_seconds: None
-01:23:13    job_execution_timeout_seconds: 1800
-01:23:13    timeout_seconds: 300
-01:23:13    client_id: None
-01:23:13    token_uri: None
-01:23:13    dataproc_region: us-central1
-01:23:13    dataproc_cluster_name: None
-01:23:13    gcs_bucket: cs378-fa2024-dataproc
-01:23:13    dataproc_batch: {'runtime_config': {'container_image': 'us-central1-docker.pkg.dev/solution-workspace/docker-repo/dataproc-vertexai:v3'}}
-01:23:13  Registered adapter: bigquery=1.8.2
-01:23:14    Connection test: [OK connection ok]
+21:53:31  Connection:
+21:53:31    method: service-account
+21:53:31    database: cs329e-sp2025
+21:53:31    execution_project: cs329e-sp2025
+21:53:31    schema: jaffle_shop
+21:53:31    location: us-central1
+21:53:31    priority: interactive
+21:53:31    maximum_bytes_billed: None
+21:53:31    impersonate_service_account: None
+21:53:31    job_retry_deadline_seconds: None
+21:53:31    job_retries: 1
+21:53:31    job_creation_timeout_seconds: None
+21:53:31    job_execution_timeout_seconds: 300
+21:53:31    timeout_seconds: 300
+21:53:31    client_id: None
+21:53:31    token_uri: None
+21:53:31    dataproc_region: us-central1
+21:53:31    dataproc_cluster_name: None
+21:53:31    gcs_bucket: air-travel-dataproc-logs
+21:53:31    dataproc_batch: {'runtime_config': {'container_image': 'us-central1-docker.pkg.dev/solution-workspace/docker-repo/dataproc-vertexai:v3'}}
+21:53:31  Registered adapter: bigquery=1.9.1
+21:53:32    Connection test: [OK connection ok]
 
-01:23:14  All checks passed!
-(dbt-env) root@dbt:~/jaffle_shop# 
+21:53:32  All checks passed!
 ```
 
 ### Part 17: Enable Private Google Access on subnetwork (once per group) 
-1. From the GCP Console, open the VPC page
+1. From the GCP Console, navigate to the VPC page
 1. Under VPC networks, select the default network
 1. Click on the Subnets tab and locate the default subnet in us-central1
-1. From the Subnet details page, click Edit to edit the default subnet
-1. Change the Private Google Access option from off to on and save the changes
+1. From the Subnet details page, edit the default subnet
+1. Turn on Private Google Access and save the change
 
 ### Part 18: Create your first Python model (once per person)
 1. Create a python file in the `jaffle_shop/models/examples` folder called `my_third_dbt_model.py`
