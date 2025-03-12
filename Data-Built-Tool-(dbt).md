@@ -197,7 +197,7 @@ The output from dbt debug should look like this:
 1. Save the file
 
 ### Part 12: Run the dbt jaffle_shop project (once per person)
-_It's also worth taking a look at the SQL scripts in this project. You'll find them in the models/example folder 
+_It's also worth taking a look at the SQL scripts in this project. You'll find them in the `models/example` folder_ 
 1. `cd jaffle_shop`
 1. `dbt run`
 
