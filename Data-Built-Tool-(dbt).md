@@ -326,29 +326,21 @@ The output should look similar to:
 1. Turn on Private Google Access and save the change
 
 ### Part 18: Create your first Python model (once per person)
-1. Create a python file in the `jaffle_shop/models/examples` folder called `my_third_dbt_model.py`
-1. Copy the contents below into the file:
+1. Create a .py file in the `jaffle_shop/models/examples` folder and name it `my_third_dbt_model.py`
+1. Copy the contents below into this file:
 ```
-import json, pandas
+import json
 import vertexai
 from vertexai.generative_models import GenerativeModel
 
 region = "us-central1"
 model_name = "gemini-2.0-flash-001"
-prompt = """Here is a list of names.
-I want you to check if the names correspond to real airports. For each real airport, return its name along with 
-its icao code, iata code, city, state or province, and country.
-Return the results as json.
+prompt = """Generate a few customer records with the customer's ids and their first and last names. 
+Return your answer as json objects with the following schema:
+{"id": int, "first_name": string, "last_name": string}
 For example:
-{"name": "Los Angeles International Airport": "icao": "KLAX", "iata": "LAX", "city": "Los Angelos", "state": "CA", "co
-untry": "United States"},
-{"name": "Adak Airport": "icao": "PADK", "iata": "ADK", "city": "Adak Island", "state": "AK", "country": "United State
-s"}
-Don't return the records which are not valid airports.
-
-Below is the list of names:
-"Los Angeles International Airport, United States"
-"Adak Airport, United States"
+{"id": 1, "first_name": "Jay", "last_name": "Kreps"},
+{"id": 2, "first_name": "Gwen", "last_name": "Shapira"}
 """
 
 def model(dbt, session):
@@ -361,106 +353,80 @@ def model(dbt, session):
     print(resp_text)
     
     json_obj = json.loads(resp_text)
-    df_airports = session.createDataFrame(json_obj) 
-    return df_airports
+    customer_records = session.createDataFrame(json_obj) 
+    return customer_records
 ```
 
 ### Part 19: Run your first Python model
-1. Edit the `~/.dbt/profiles.yml` and change `job_execution_timeout_seconds: 300`
- to `job_execution_timeout_seconds: 1800`
+1. Edit the `~/.dbt/profiles.yml` and change the `job_execution_timeout_seconds` parameter from 300 to 1800. 
 1. `cd jaffle_shop`
-1. `dbt run --select my_third_dbt_model` (It should take 5-6 minutes to run. Meanwhile, go to Part 12 to check the running job.)
+1. `dbt run --select my_third_dbt_model` 
+1. From the GCP console, navigate to the Dataproc Batches page
+1. Click on the running job to see its details. 
+
+It should take ~6 minutes to run the Python model on Dataproc. 
 
 The output should look similar to this:
 ```
-01:54:09  Running with dbt=1.8.7
-01:54:10  Registered adapter: bigquery=1.8.2
-01:54:10  Found 3 models, 4 data tests, 479 macros
-01:54:10  
-01:54:11  Concurrency: 1 threads (target='dev')
-01:54:11  
-01:54:11  1 of 1 START python table model jaffle_shop.my_third_dbt_model ................. [RUN]
-01:54:11  BigQuery adapter: Submitting batch job with id: cb247ad5-106e-44a8-b8a2-392785997b3b
+Pulling image us-central1-docker.pkg.dev/solution-workspace/docker-repo/dataproc-vertexai:v3
+Image is up to date for sha256:16d53d3a1ea374ca4078f7d00e2d53f2e0dd5ab328964481ec4ff3bb007324d0
+Waiting for container log creation
+PYSPARK_PYTHON=/opt/miniconda3/bin/python
+JAVA_HOME=/usr/lib/jvm/temurin-11-jdk-amd64
+SPARK_EXTRA_CLASSPATH=/opt/spark/jars/*
+:: loading settings :: file = /etc/spark/conf/ivysettings.xml
+[  {"id": 101, "first_name": "Alice", "last_name": "Smith"},  {"id": 102, "first_name": "Bob", "last_name": "Johnson"},  {"id": 103, "first_name": "Charlie", "last_name": "Brown"},  {"id": 104, "first_name": "Diana", "last_name": "Miller"},  {"id": 105, "first_name": "Eve", "last_name": "Davis"}]
 ```
+
+You may also see several warnings such as WARN TaskSchedulerImpl: Initial job has not accepted any resources. You can ignore those warnings. 
 
 ### Part 20: Review the output from running the Python model
-1. From the GCP console, navigate to the Batches Dataproc page
-1. Click on the running job to see the output
-1. Wait 5-6 minutes and the job should complete successfully. 
+1. Once the job has completed successfully, go to the jaffle_shop dataset in BQ 
+1. You should see a new table produced by the Python model 
+1. Verify that there are a few customer records in the table
 
-```
-(dbt-env) root@dbt:~/jaffle_shop# dbt run --select my_third_dbt_model
-01:52:03  Running with dbt=1.8.7
-01:52:04  Registered adapter: bigquery=1.8.2
-01:52:05  Found 3 models, 4 data tests, 479 macros
-01:52:05  
-01:52:05  Concurrency: 1 threads (target='dev')
-01:52:05  
-01:52:05  1 of 1 START python table model jaffle_shop.my_third_dbt_model ................. [RUN]
-01:52:06  BigQuery adapter: Submitting batch job with id: 4c8029d0-13e5-498e-9dee-c0b8147ac4f7
-01:57:57  1 of 1 OK created python table model jaffle_shop.my_third_dbt_model ............ [OK in 351.31s]
-01:57:57  
-01:57:57  Finished running 1 table model in 0 hours 5 minutes and 51.73 seconds (351.73s).
-01:57:57  
-01:57:57  Completed successfully
-01:57:57  
-01:57:57  Done. PASS=1 WARN=0 ERROR=0 SKIP=0 TOTAL=1
-(dbt-env) root@dbt:~/jaffle_shop#
-```
+If you made it this far, you have successfully verified that your dbt environment can run both SQL and Python models. 
 
-### Part 21: Configure the firewall (once per group)
-1. Edit `/etc/ssh/sshd_config`, replacing the line `#GatewayPorts no` to `GatewayPorts yes`.
-1. Run the command: `service sshd restart`
+The next section deals with generating documentation for your dbt project, which is one of the nice features of dbt. 
 
-### Part 22: Generate dbt documentation for your project (once per person)
+### Part 21: Generate dbt documentation for your project (once per person)
 1. from VS Code, run `cd ~/jaffle_shop`
 1. `dbt docs generate` 
 
-The output should look like:
-```
-02:10:39  Running with dbt=1.8.7
-02:10:40  Registered adapter: bigquery=1.8.2
-02:10:40  Found 3 models, 4 data tests, 479 macros
-02:10:40  
-02:10:41  Concurrency: 1 threads (target='dev')
-02:10:41  
-02:10:41  Building catalog
-02:10:43  Catalog written to /home/scohen/jaffle_shop/target/catalog.json
-```
+### Part 22: Configure the firewall (once per group)
+1. From VS Code, edit the file `/etc/ssh/sshd_config`, replacing the line `#GatewayPorts no` with `GatewayPorts yes`.
+1. Then restart the ssh service by running: `sudo service sshd restart`
 
-### Part 23: Generate dbt documentation for your project (once per person)
-3. `dbt docs serve --port 8181`
+### Part 23: Serve the documentation (once per person)
+3. From VS Code, run: `dbt docs serve --port 8181`
 The output should look like this:
 ```
-dbt docs serve --port 8181
-02:13:25  Running with dbt=1.8.7
+(dbt-env) scohen@dbt01:~/jaffle_shop$ dbt docs serve --port 8181
+00:31:11  Running with dbt=1.9.3
 Serving docs at 8181
 To access from your browser, navigate to: http://localhost:8181
 
 
 
 Press Ctrl+C to exit.
-
 ```
 
-### Part 24: Create the SSH tunnel
-1. On your laptop, download and install the [google cloud SDK](https://cloud.google.com/sdk/docs/install-sdk)
-1. Open a terminal/command prompt (depending on whether you're running OSX or Windows) 
-1. Run `gcloud init` to initialize the SDK. Be sure to authenticate with your gmail account and select your project id when prompted
-1. For Mac OS, run the following command to set up your SSH tunnel: `gcloud compute ssh dbt --project cs378-fa2024 --zone us-central1-c -- -NL 8181:localhost:8181` (Make sure to add your project id instead of `cs378-fa2024`)
- For Windows OS use this instead `gcloud compute ssh dbt --project cs378-fa2024 --zone us-central1-c -- -L 8181:localhost:8181` (Make sure to add your project id instead of `cs378-fa2024`)
-1. Open a browser window and navigate to localhost:8181
-1. You should see the generated DBT documentation for the jaffle_shop project
-1. If you click on the green circle on the right-hand corner of the page, you should see the lineage graph of your 3 dbt models
+1. From VS Code, open the Ports tab and find the Open in Browser option
+1. After a few seconds, the dbt documentation shows up:
+![dbt jaffle shop docs](https://github.com/cs329e-spring2025/snippets/blob/main/project6/dbt_jaffle_shop_docs.png)
+1. Click on the small icon that looks like a graph on the bottom right corner to open the lineage graph:
+![dbt jaffle shop lineage](https://github.com/cs329e-spring2025/snippets/blob/main/project6/dbt_jaffle_shop_lineage_graph.png)
+
+If you see the above, you are completely done with your setup. 
 
 ### Part 25: Shutting down your VM (once per group)
-_To make our GCP credits last as long as possible, stop your VM when your group is not using it._
-1. Go to the Compute Engine page on the GCP console
-1. Select your instance and click Stop to shut down your VM
-1. When you want to restart, go back to this page and click Start. It should take a few seconds to start back up. 
+_To make our GCP credits last for as long as possible, please stop your VM when you're asleep._
+1. From the GCP console, navigate to the VM instances page
+1. Select your instance and choose the Stop option
+1. It takes a few seconds to stop, you don't need to stay on the page 
 
-### Part 26: Resuming your Work (once per group)
-1. Go to the Compute Engine page on the GCP console
-1. Select your instance and click Start to start up your VM
+### Part 26: Resuming your work (once per group)
+1. From the GCP console, navigate to the VM instances page
+1. Select your instance and choose the Start option
 1. Open VS Code and reconnect to your VM
-1. Open a Terminal and run `source dbt-env/bin/activate`
+1. Open a new terminal and connect to your Python virtual environment by running `source dbt-env/bin/activate`
