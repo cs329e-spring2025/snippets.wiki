@@ -1,6 +1,6 @@
-Follow this guide to get your GCP project ready for dbt.
+Follow this guide to get your environment set up for dbt on Google Cloud. 
 
-_Note that certain sections are to be done only once per group, which others require each partner to go through the steps._
+_Note that certain sections of the guide are to be done once per group, while others require each person to go through the steps on their own machine. Those details will be given in the section header, enclosed in parenthesis._
 
 ### Part 1: Create a shared VM for running dbt (once per group)
 1. From the GCP Console, navigate to the VM instances page
