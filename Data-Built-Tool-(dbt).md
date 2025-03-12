@@ -411,7 +411,9 @@ To access from your browser, navigate to: http://localhost:8181
 Press Ctrl+C to exit.
 ```
 
-1. From VS Code, open the Ports tab and find the Open in Browser option
+Note: if your partner has taken port 8181, you can use a different port number (e.g. 8282). 
+
+1. From VS Code, open the Ports tab from the bottom panel and find the "Open in Browser" option in the Forwarded Address section
 1. After a few seconds, the dbt documentation shows up:
 ![dbt jaffle shop docs](https://github.com/cs329e-spring2025/snippets/blob/main/project6/dbt_jaffle_shop_docs.png)
 1. Click on the small icon that looks like a graph on the bottom right corner to open the lineage graph:
