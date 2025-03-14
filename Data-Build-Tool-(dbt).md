@@ -61,7 +61,7 @@ The key's randomart image is:
 1. From the GCP Console, navigate to the Metadata Compute Engine page
 1. Choose the SSH-keys option
 1. Click Edit and then click Add Item
-1. Open your public SSH key file (dbt.pub) and copy and paste the contents into the text file
+1. Open your public SSH key file (dbt.pub) inside `.ssh` folder and copy and paste the contents into the text file
 1. Click Save
 
 ### Part 5: Create SSH config file (once per person)
