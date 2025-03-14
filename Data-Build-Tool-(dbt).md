@@ -131,7 +131,7 @@ _This section is needed to grant the necessary permissions to your VM so that db
 1. Open the terminal and run: `dbt init jaffle_shop` from your python virtual environment
 1. Enter `1` for bigquery
 1. Enter `2` for service_account
-1. Enter the path to your keyfile when prompted. For example, `/home/scohen/.dbt/cs329e-sp2025-dbt.json`
+1. Enter the path to your keyfile when prompted. For example, `/home/scohen/.dbt/cs329e-sp2025.json`
 1. Enter your project id. If you don't know it, open the GCP Console and copy the project id that shows up on the Welcome page
 1. Enter `jaffle_shop` for the dataset  
 1. Enter `1` for number of threads
