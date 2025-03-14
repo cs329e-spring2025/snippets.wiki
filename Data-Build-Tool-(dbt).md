@@ -25,11 +25,12 @@ _Note that certain sections of the guide are to be done once per group, while ot
 1. For Attach To, choose your VM from the drop down
 1. Click Reserve
 
-### Part 3: Generate an SSH key (once per person)
+### Part 3: Generate an SSH key pair (once per person)
 1. On your local machine, go to [this link](https://cloud.google.com/compute/docs/connect/create-ssh-keys#create_an_ssh_key_pair) and choose the option based on the OS that you're running
+1. Make sure you have a `.ssh` folder in your home directory, otherwise create one. 
 1. Run the command you copied in a terminal or command prompt, depending on whether you are running OSX/Linux or Windows<br>
 For example: 
-`ssh-keygen -t rsa -f ~/.ssh/dbt01 -C scohen`
+`ssh-keygen -t rsa -f ~/.ssh/dbt01 -C scohen`<br>
 1. Leave the passphrase empty and hit return to continue
 1. Hit return to confirm the empty passphrase <br>
 The output should look similar to:
