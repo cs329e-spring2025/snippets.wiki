@@ -395,7 +395,8 @@ The next section deals with generating documentation for your dbt project, which
 1. `dbt docs generate` 
 
 ### Part 22: Configure the firewall (once per group)
-1. From VS Code, edit the file `/etc/ssh/sshd_config`, replacing the line `#GatewayPorts no` with `GatewayPorts yes`.
+1. From VS Code, open the file `/etc/ssh/sshd_config` as root by running `sudo nano /etc/ssh/sshd_config`
+1. Replace the line `#GatewayPorts no` with `GatewayPorts yes` and save the file
 1. Then restart the ssh service by running: `sudo service sshd restart`
 
 ### Part 23: Serve the documentation (once per person)
