@@ -94,7 +94,7 @@ sudo apt-get update
 sudo apt install git -y
 sudo apt install python3
 sudo apt install python3.11-venv -y
-sudo python3 -m venv dbt-env
+python3 -m venv dbt-env
 source dbt-env/bin/activate
 pip install dbt-bigquery
 dbt --version
