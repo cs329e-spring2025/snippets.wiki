@@ -94,6 +94,7 @@ sudo apt-get update
 sudo apt install git -y
 sudo apt install python3
 sudo apt install python3.11-venv -y
+```
 
 ### Part 8: Install dbt on your shared VM (once per person)
 python3 -m venv dbt-env
