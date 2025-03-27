@@ -97,6 +97,7 @@ sudo apt install python3.11-venv -y
 ```
 
 ### Part 8: Install dbt on your shared VM (once per person)
+```
 python3 -m venv dbt-env
 source dbt-env/bin/activate
 pip install dbt-bigquery
