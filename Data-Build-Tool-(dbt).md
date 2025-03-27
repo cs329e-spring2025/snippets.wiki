@@ -86,7 +86,7 @@ Host dbt01
 1. Once connected, click on the Explorer option to bring up your home directory in the explorer review
 1. If prompted, select Yes, I trust the authors
 
-### Part 7: Install dbt on your shared VM (once per group)
+### Part 7: Install git and python on your shared VM (once per group)
 1. From the View menu, select Terminal to open a terminal
 1. Type the following commands into the terminal: <br> 
 ```
@@ -94,6 +94,8 @@ sudo apt-get update
 sudo apt install git -y
 sudo apt install python3
 sudo apt install python3.11-venv -y
+
+### Part 8: Install dbt on your shared VM (once per person)
 python3 -m venv dbt-env
 source dbt-env/bin/activate
 pip install dbt-bigquery
@@ -113,7 +115,7 @@ Plugins:
 (dbt-env) scohen@dbt01:~$ 
 ```
 
-### Part 8: Configure the Compute Engine service account (once per group)
+### Part 9: Configure the Compute Engine service account (once per group)
 _This section is needed to grant the necessary permissions to your VM so that dbt can access BigQuery and Dataproc_
 1. From the GCP console, navigate to the IAM page
 1. Edit the Compute Engine default service account 
@@ -123,7 +125,7 @@ _This section is needed to grant the necessary permissions to your VM so that db
 1. Create a new key in JSON format
 1. Save the private key to your local machine as `cs329e-sp2025.json` and share the file with your partner
 
-### Part 9: Configure dbt (once per person)
+### Part 10: Configure dbt (once per person)
 1. In VS Code, create a .dbt folder in your home directory
 1. Create a file `cs329e-sp2025.json` in your .dbt folder 
 1. Copy and paste the contents of the private key from Part 8 into this file
@@ -143,7 +145,7 @@ The last line from the previous command should look similar to:
 21:35:13  Profile jaffle_shop written to /home/scohen/.dbt/profiles.yml using target's profile_template.yml and your supplied values. Run 'dbt debug' to validate the connection.
 ```
 
-### Part 10: Test your dbt configuration (once per person)
+### Part 11: Test your dbt configuration (once per person)
 1. `cd jaffle_shop`
 1. `dbt debug`
 
@@ -192,12 +194,12 @@ The output from dbt debug should look like this:
 23:24:18  All checks passed!
 ```
 
-### Part 11: Update profiles.yml (once per person)
+### Part 12: Update profiles.yml (once per person)
 1. Open `profiles.yml` from your .dbt folder
 1. Update the location field from `US` to `us-central1`
 1. Save the file
 
-### Part 12: Run the dbt jaffle_shop project (once per person)
+### Part 13: Run the dbt jaffle_shop project (once per person)
 _It's also worth taking a look at the SQL scripts in this project. You'll find them in the `models/example` folder_ 
 1. `cd jaffle_shop`
 1. `dbt run`
@@ -226,7 +228,7 @@ The previous command runs all the scripts in the models folder. The output shoul
 ```
 Now open BQ Studio and you should see a jaffle_shop dataset with a table and view. <br>
 
-### Part 13: Edit profiles.yml
+### Part 14: Edit profiles.yml
 1. From VS Code, open `jaffle_shop/dbt_project.yml` and replace the last line of the file from `+materialized: view` to `+materialized: table` 
 1. Save the file
 1. Re-run the command `dbt run` in the terminal 
@@ -239,12 +241,12 @@ If you were able to see the expected output, it means that your dbt environment 
 
 We now have to configure it for running Python models.  
 
-### Part 14: Create a bucket and enable Dataproc API (once per group)
+### Part 15: Create a bucket and enable Dataproc API (once per group)
 1. From the GCP console, navigate to the Cloud Storage page
 1. Create a new bucket in us-central1 for storing the logs from the Dataproc service. Make sure the bucket is in the us-central1 region. 
 1. Navigate to the Dataproc page and select the enable APIs option
 
-### Part 15: Update profiles.yml (once per person)
+### Part 16: Update profiles.yml (once per person)
 1. From VS Code, open `~/.dbt/profiles.yml` and add in the lines X, Y, Z:
 ```
 jaffle_shop:
@@ -270,7 +272,7 @@ jaffle_shop:
 ```
 Note that the section starting from `submission_method` to `gcs_bucket` is new. Make sure you preserve the line indentation and replace `<YOUR_PROJECT_ID>` and `<YOUR_GCS_BUCKET>` with your own values. 
 
-### Part 16: Test your dbt Python configuration
+### Part 17: Test your dbt Python configuration
 1. `cd jaffle_shop`
 1. `dbt debug`
 
@@ -319,14 +321,14 @@ The output should look similar to:
 21:53:32  All checks passed!
 ```
 
-### Part 17: Enable Private Google Access on subnetwork (once per group) 
+### Part 18: Enable Private Google Access on subnetwork (once per group) 
 1. From the GCP Console, navigate to the VPC page
 1. Under VPC networks, select the default network
 1. Click on the Subnets tab and locate the default subnet in us-central1
 1. From the Subnet details page, edit the default subnet
 1. Turn on Private Google Access and save the change
 
-### Part 18: Create your first Python model (once per person)
+### Part 19: Create your first Python model (once per person)
 1. Create a .py file in the `jaffle_shop/models/examples` folder and name it `my_third_dbt_model.py`
 1. Copy the contents below into this file:
 ```
@@ -358,7 +360,7 @@ def model(dbt, session):
     return customer_records
 ```
 
-### Part 19: Run your first Python model
+### Part 20: Run your first Python model
 1. Edit the `~/.dbt/profiles.yml` and change the `job_execution_timeout_seconds` parameter from 300 to 1800. 
 1. `cd jaffle_shop`
 1. `dbt run --select my_third_dbt_model` 
@@ -381,7 +383,7 @@ SPARK_EXTRA_CLASSPATH=/opt/spark/jars/*
 
 You may also see several warnings such as WARN TaskSchedulerImpl: Initial job has not accepted any resources. You can ignore those warnings. 
 
-### Part 20: Review the output from running the Python model
+### Part 21: Review the output from running the Python model
 1. Once the job has completed successfully, go to the jaffle_shop dataset in BQ 
 1. You should see a new table produced by the Python model 
 1. Verify that there are a few customer records in the table
@@ -390,16 +392,16 @@ If you made it this far, you have successfully verified that your dbt environmen
 
 The next section deals with generating documentation for your dbt project, which is one of the nice features of dbt. 
 
-### Part 21: Generate dbt documentation for your project (once per person)
+### Part 22: Generate dbt documentation for your project (once per person)
 1. from VS Code, run `cd ~/jaffle_shop`
 1. `dbt docs generate` 
 
-### Part 22: Configure the firewall (once per group)
+### Part 23: Configure the firewall (once per group)
 1. From VS Code, open the file `/etc/ssh/sshd_config` as root by running `sudo nano /etc/ssh/sshd_config`
 1. Replace the line `#GatewayPorts no` with `GatewayPorts yes` and save the file
 1. Then restart the ssh service by running: `sudo service sshd restart`
 
-### Part 23: Serve the documentation (once per person)
+### Part 24: Serve the documentation (once per person)
 3. From VS Code, run: `dbt docs serve --port 8181`
 The output should look like this:
 ```
