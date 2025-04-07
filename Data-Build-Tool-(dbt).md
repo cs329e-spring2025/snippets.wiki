@@ -267,7 +267,7 @@ jaffle_shop:
       submission_method: serverless
       dataproc_batch:
         runtime_config:
-          container_image: us-central1-docker.pkg.dev/solution-workspace/docker-repo/dataproc-vertexai:v3
+          container_image: us-central1-docker.pkg.dev/solution-workspace/docker-repo/dataproc-vertexai:v4
       dataproc_region: us-central1
       gcs_bucket: <YOUR_GCS_BUCKET>
   target: dev
@@ -316,7 +316,7 @@ The output should look similar to:
 21:53:31    dataproc_region: us-central1
 21:53:31    dataproc_cluster_name: None
 21:53:31    gcs_bucket: air-travel-dataproc-logs
-21:53:31    dataproc_batch: {'runtime_config': {'container_image': 'us-central1-docker.pkg.dev/solution-workspace/docker-repo/dataproc-vertexai:v3'}}
+21:53:31    dataproc_batch: {'runtime_config': {'container_image': 'us-central1-docker.pkg.dev/solution-workspace/docker-repo/dataproc-vertexai:v4'}}
 21:53:31  Registered adapter: bigquery=1.9.1
 21:53:32    Connection test: [OK connection ok]
 
@@ -373,7 +373,7 @@ It should take ~6 minutes to run the Python model on Dataproc.
 
 The output should look similar to this:
 ```
-Pulling image us-central1-docker.pkg.dev/solution-workspace/docker-repo/dataproc-vertexai:v3
+Pulling image us-central1-docker.pkg.dev/solution-workspace/docker-repo/dataproc-vertexai:v4
 Image is up to date for sha256:16d53d3a1ea374ca4078f7d00e2d53f2e0dd5ab328964481ec4ff3bb007324d0
 Waiting for container log creation
 PYSPARK_PYTHON=/opt/miniconda3/bin/python
